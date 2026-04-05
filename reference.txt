@@ -1,0 +1,4 @@
+Base color: #FAFAF7 (warm off-white)
+Grid color: very light grey with low opacity
+Grid size: large (40px–60px), not small
+
