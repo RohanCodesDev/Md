@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/navbar";
+import About from "./components/about";
+import Publications from "./components/publications";
+import Research from "./components/research";
+import Contact from "./components/contact";
 
 export default function Home() {
   const welcomeText = "Welcome to my personal site";
@@ -26,6 +30,11 @@ export default function Home() {
       <section className="welcome-wrap" aria-label="Welcome message">
         <h1 className="welcome-typing">{typedText}</h1>
       </section>
+
+      <About />
+      <Publications />
+      <Research />
+      <Contact />
     </main>
   );
 }

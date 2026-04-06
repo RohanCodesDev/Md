@@ -8,6 +8,20 @@
   --grid-size: 56px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -129,7 +143,7 @@ a:hover {
   margin: 0;
   transform: translateY(-2px);
   color: #1f2a56;
-  font-size: clamp(1.15rem, 2.5vw, 2rem);
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
   letter-spacing: 0.03em;
   white-space: nowrap;
   overflow: visible;
@@ -137,6 +151,7 @@ a:hover {
   align-items: baseline;
   position: relative;
   padding-right: 0;
+  font-weight: 250;
 }
 
 /* Blinking cursor */
@@ -149,6 +164,160 @@ a:hover {
   background: #1f2a56;
   transform: translateY(0.02em);
   animation: caret-blink 0.75s step-end infinite;
+}
+
+/* ---------- Publications ---------- */
+
+.publications-section {
+  margin: 36px auto 0;
+  width: min(100%, 860px);
+  padding: 0 16px;
+  display: block;
+}
+
+.publications-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.publications-icon {
+  color: #1f2a56;
+}
+
+.publications-title {
+  margin: 0;
+  color: #1f2a56;
+  font-family: var(--font-sober), Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+  letter-spacing: 0.02em;
+}
+
+.publications-search {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 40px;
+  min-width: 240px;
+  padding: 0 12px;
+  border: 1px solid #294b82;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #1f2a56;
+  font-family: var(--font-sober), Georgia, "Times New Roman", serif;
+  font-size: 0.98rem;
+  outline: none;
+}
+
+.publications-search::placeholder {
+  color: #4b5f86;
+}
+
+.publications-search:focus {
+  border-color: #1f2a56;
+  box-shadow: 0 0 0 2px rgba(31, 42, 86, 0.14);
+}
+
+/* FULL BLEED MARQUEE WITH PROFESSIONAL SIDE GAP */
+.publications-marquee {
+  width: calc(100vw - 48px); /* gap on both sides */
+  margin-left: calc(50% - 50vw + 24px); /* keep centered */
+  overflow: hidden;
+  padding: 8px 0 6px;
+  min-height: 270px;
+}
+
+/* TRACK */
+.publications-track {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  will-change: transform;
+  animation: publications-slide 32s linear infinite;
+}
+
+/* CARD */
+.pub-card {
+  width: 190px;
+  height: 254px;
+  flex: 0 0 auto;
+  background: #10284f;
+  border: 1px solid #294b82;
+  box-shadow: 7px 5px 10px rgba(9, 19, 40, 0.35);
+}
+
+.pub-card .imge {
+  height: 70px;
+  background-color: #183b73;
+}
+
+.pub-card .imge .Usericon {
+  background-color: #2a4f8a;
+  transform: translateX(10px) translateY(10px);
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+}
+
+.pub-card .imge .UserName {
+  background-color: #2a4f8a;
+  width: 60px;
+  height: 15px;
+  border-width: 10px;
+  border-radius: 5px;
+  border-color: #10284f;
+  transform: translateX(70px) translateY(-35px);
+}
+
+.pub-card .imge .Id {
+  background-color: #2a4f8a;
+  width: 100px;
+  height: 15px;
+  border-width: 10px;
+  border-radius: 5px;
+  border-color: #10284f;
+  transform: translateX(70px) translateY(-25px);
+}
+
+.pub-card .Description {
+  border-color: #0b1d39;
+  background-color: #2a4f8a;
+  transform: translate(5px, 6px);
+  width: 180px;
+  height: 130px;
+  border-radius: 5px;
+}
+
+.pub-card .social-media::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  transform: translateY(10px);
+  background: #2a4f8a;
+}
+
+/* SMOOTH LOOP */
+@keyframes publications-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .publications-track {
+    animation: none;
+  }
 }
 
 @keyframes caret-blink {
@@ -201,8 +370,23 @@ a:hover {
   }
 
   .welcome-typing {
-    font-size: 1rem;
+    font-size: clamp(1.2rem, 5.4vw, 1.6rem);
     text-align: center;
+  }
+
+  .publications-title {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+  .publications-search {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+    width: min(100%, 320px);
+  }
+
+  .publications-section {
+    margin-top: 24px;
+    padding: 0 12px;
   }
 
   .nav {

@@ -1,3 +1,7 @@
 export default function Contact() {
-	return <main className="px-8 py-20 text-[#515651]">Contact page</main>;
+	return (
+		<section id="contact" className="mx-auto mt-14 max-w-3xl px-8 py-16 text-[#515651] md:px-10">
+			<h2 className="text-2xl text-[#3a3e39]">Contact</h2>
+		</section>
+	);
 }
