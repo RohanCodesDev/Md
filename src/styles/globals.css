@@ -115,6 +115,53 @@ a:hover {
   transition: all 0.3s ease;
 }
 
+/* ---------- Welcome / Typing Header ---------- */
+
+.welcome-wrap {
+  margin-top: 46px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 16px;
+}
+
+.welcome-typing {
+  margin: 0;
+  transform: translateY(-2px);
+  color: #1f2a56;
+  font-size: clamp(1.15rem, 2.5vw, 2rem);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: visible;
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  padding-right: 0;
+}
+
+/* Blinking cursor */
+.welcome-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.92em;
+  margin-left: 2px;
+  background: #1f2a56;
+  transform: translateY(0.02em);
+  animation: caret-blink 0.75s step-end infinite;
+}
+
+@keyframes caret-blink {
+  from,
+  to {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (min-width: 901px) {
   .nav:hover {
     padding-left: 46px;
@@ -148,6 +195,16 @@ a:hover {
 }
 
 @media (max-width: 640px) {
+  .welcome-wrap {
+    margin-top: 6px;
+    padding: 0 12px;
+  }
+
+  .welcome-typing {
+    font-size: 1rem;
+    text-align: center;
+  }
+
   .nav {
     left: 50%;
     right: auto;
